@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sunumcp/sn-calendar",
+  "title": "Calendrier Sénégal",
+  "description": "Jours fériés et fêtes au Sénégal.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/sunumcp/sn-calendar",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "sn-calendar",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MCP_TRANSPORT",
+          "description": "stdio (default), http, or sse (legacy)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.sunumcp/catalogue": {
+      "id": "sn.calendar",
+      "country": "SN",
+      "category": "calendrier",
+      "license": "MIT"
+    }
+  }
+}

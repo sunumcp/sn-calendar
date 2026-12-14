@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sunumcp/sn-calendar",
+  "title": "Calendrier S\u00e9n\u00e9gal",
+  "description": "Jours f\u00e9ri\u00e9s et f\u00eates au S\u00e9n\u00e9gal.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/sunumcp/sn-calendar",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.example.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.sunumcp/catalogue": {
+      "id": "sn.calendar",
+      "country": "SN",
+      "category": "calendrier",
+      "license": "MIT"
+    }
+  }
+}
