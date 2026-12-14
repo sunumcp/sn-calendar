@@ -45,29 +45,17 @@ Remote deploys can use streamable HTTP.
 ### Quickstart with Claude Desktop
 
 1. Install [uv](https://docs.astral.sh/uv/) if needed: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-2. Clone this repo and sync:
-
-```bash
-git clone https://github.com/sunumcp/sn-calendar.git
-cd sn-calendar
-uv sync --extra dev
-```
-
-3. Add the server to Claude Desktop — edit
+2. Add the server to Claude Desktop — edit
    `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
 
 ```json
 {
   "mcpServers": {
     "sn-calendar": {
-      "command": "env",
+      "command": "uvx",
       "args": [
-        "-u",
-        "VIRTUAL_ENV",
-        "uv",
-        "run",
-        "--directory",
-        "/absolute/path/to/sn-calendar",
+        "--from",
+        "git+https://github.com/sunumcp/sn-calendar.git",
         "sn-calendar"
       ]
     }
@@ -75,10 +63,9 @@ uv sync --extra dev
 }
 ```
 
-Replace `/absolute/path/to/sn-calendar` with your clone path (e.g. after
-`git clone https://github.com/sunumcp/sn-calendar.git`).
+No local clone required: `uvx` installs from GitHub on first run.
 
-4. Quit Claude Desktop completely (Cmd+Q) and reopen. You should see
+3. Quit Claude Desktop completely (Cmd+Q) and reopen. You should see
    `sn_calendar_list_holidays`, `sn_calendar_next_holiday`, and `sn_calendar_is_holiday`.
 
 ### Other MCP clients
@@ -89,14 +76,10 @@ Replace `/absolute/path/to/sn-calendar` with your clone path (e.g. after
 {
   "mcpServers": {
     "sn-calendar": {
-      "command": "env",
+      "command": "uvx",
       "args": [
-        "-u",
-        "VIRTUAL_ENV",
-        "uv",
-        "run",
-        "--directory",
-        "/absolute/path/to/sn-calendar",
+        "--from",
+        "git+https://github.com/sunumcp/sn-calendar.git",
         "sn-calendar"
       ]
     }
@@ -111,14 +94,10 @@ Replace `/absolute/path/to/sn-calendar` with your clone path (e.g. after
   "servers": {
     "sn-calendar": {
       "type": "stdio",
-      "command": "env",
+      "command": "uvx",
       "args": [
-        "-u",
-        "VIRTUAL_ENV",
-        "uv",
-        "run",
-        "--directory",
-        "/absolute/path/to/sn-calendar",
+        "--from",
+        "git+https://github.com/sunumcp/sn-calendar.git",
         "sn-calendar"
       ]
     }
@@ -126,13 +105,22 @@ Replace `/absolute/path/to/sn-calendar` with your clone path (e.g. after
 }
 ```
 
-**Terminal (stdio smoke):**
+**Terminal (stdio smoke from GitHub):**
 
 ```bash
+uvx --from git+https://github.com/sunumcp/sn-calendar.git sn-calendar
+```
+
+**Local clone (dev):**
+
+```bash
+git clone https://github.com/sunumcp/sn-calendar.git
+cd sn-calendar
+uv sync --extra dev
 uv run sn-calendar
 ```
 
-**HTTP (optional):**
+**HTTP (optional, local clone):**
 
 ```bash
 MCP_TRANSPORT=http uv run sn-calendar   # http://127.0.0.1:8000/mcp
