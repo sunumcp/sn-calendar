@@ -3,6 +3,7 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-0E5A43?style=flat-square)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-2DD4A8?style=flat-square)](https://modelcontextprotocol.io)
+[![GitHub](https://img.shields.io/badge/github-sunumcp%2Fsn--calendar-181717?style=flat-square&logo=github)](https://github.com/sunumcp/sn-calendar)
 
 > Jours fériés et fêtes au Sénégal.
 
@@ -66,13 +67,16 @@ uv sync --extra dev
         "uv",
         "run",
         "--directory",
-        "/Users/DIA029015/Documents/sunumcp/mcp",
+        "/absolute/path/to/sn-calendar",
         "sn-calendar"
       ]
     }
   }
 }
 ```
+
+Replace `/absolute/path/to/sn-calendar` with your clone path (e.g. after
+`git clone https://github.com/sunumcp/sn-calendar.git`).
 
 4. Quit Claude Desktop completely (Cmd+Q) and reopen. You should see
    `sn_calendar_list_holidays`, `sn_calendar_next_holiday`, and `sn_calendar_is_holiday`.
@@ -92,7 +96,7 @@ uv sync --extra dev
         "uv",
         "run",
         "--directory",
-        "/Users/DIA029015/Documents/sunumcp/mcp",
+        "/absolute/path/to/sn-calendar",
         "sn-calendar"
       ]
     }
@@ -114,7 +118,7 @@ uv sync --extra dev
         "uv",
         "run",
         "--directory",
-        "/Users/DIA029015/Documents/sunumcp/mcp",
+        "/absolute/path/to/sn-calendar",
         "sn-calendar"
       ]
     }
@@ -183,9 +187,19 @@ server.json
 .github/workflows/ci.yml
 ```
 
+### Versioning
+
+Bump `src/sn_calendar/__init__.py` → `__version__`, then:
+
+```bash
+uv run python scripts/sync_registry_version.py
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ### Publish
 
-1. Push to `https://github.com/sunumcp/sn-calendar`  
+1. Source: [github.com/sunumcp/sn-calendar](https://github.com/sunumcp/sn-calendar)  
 2. Submit via SunuMCP **Publier** (or `sunumcp publish` when wired)  
 3. For the official MCP Registry, keep `server.json` (stdio) or set a remote URL from `server.http.json.example`  
 
